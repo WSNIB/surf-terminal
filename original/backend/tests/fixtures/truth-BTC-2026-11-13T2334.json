@@ -1,0 +1,19 @@
+{
+ "captured_at": "2026-11-13T23:34:47.921Z",
+ "symbol": "BTC",
+ "source": "surf CLI exchange-perp / equity-meta（交易所原始值）",
+ "spot": {
+  "price": 30.05,
+  "price_ts": 1794612174
+ },
+ "perp": {
+  "mark": 68152.8
+ },
+ "oi_usd_by_venue": {
+  "binance": 6705914929.228801,
+  "okx": 2294510689.92985,
+  "bybit": 4708773240.99975,
+  "htx": 933869192.93
+ },
+ "oi_usd_total_one_side": 14643068053.088402
+}

@@ -1,0 +1,542 @@
+[
+ {
+  "symbol": "AAPL",
+  "market": "AAPL/USD",
+  "sz_decimals": 7,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "AAVE",
+  "market": "AAVE/USD",
+  "sz_decimals": 7,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "ADA",
+  "market": "ADA/USD",
+  "sz_decimals": 4,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "AMD",
+  "market": "AMD/USD",
+  "sz_decimals": 7,
+  "min_size": 40000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "AMZN",
+  "market": "AMZN/USD",
+  "sz_decimals": 7,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "APT",
+  "market": "APT/USD",
+  "sz_decimals": 5,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 100,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "ARM",
+  "market": "ARM/USD",
+  "sz_decimals": 7,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "ASML",
+  "market": "ASML/USD",
+  "sz_decimals": 8,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 100000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "AVAX",
+  "market": "AVAX/USD",
+  "sz_decimals": 6,
+  "min_size": 200000,
+  "lot_size": 10000,
+  "tick_size": 1000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "BABA",
+  "market": "BABA/USD",
+  "sz_decimals": 7,
+  "min_size": 200000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "BNB",
+  "market": "BNB/USD",
+  "sz_decimals": 7,
+  "min_size": 20000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "BTC",
+  "market": "BTC/USD",
+  "sz_decimals": 8,
+  "min_size": 2000,
+  "lot_size": 1000,
+  "tick_size": 100000,
+  "max_leverage": 40
+ },
+ {
+  "symbol": "CBRS",
+  "market": "CBRS/USD",
+  "sz_decimals": 7,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "CHIP",
+  "market": "CHIP/USD",
+  "sz_decimals": 3,
+  "min_size": 20000,
+  "lot_size": 10000,
+  "tick_size": 1,
+  "max_leverage": 3
+ },
+ {
+  "symbol": "COIN",
+  "market": "COIN/USD",
+  "sz_decimals": 7,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "COPPER",
+  "market": "COPPER/USD",
+  "sz_decimals": 5,
+  "min_size": 20000,
+  "lot_size": 10000,
+  "tick_size": 100,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "CRCL",
+  "market": "CRCL/USD",
+  "sz_decimals": 6,
+  "min_size": 20000,
+  "lot_size": 10000,
+  "tick_size": 1000,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "DOGE",
+  "market": "DOGE/USD",
+  "sz_decimals": 4,
+  "min_size": 200000,
+  "lot_size": 10000,
+  "tick_size": 10,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "DRAM",
+  "market": "DRAM/USD",
+  "sz_decimals": 6,
+  "min_size": 20000,
+  "lot_size": 10000,
+  "tick_size": 1000,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "ETH",
+  "market": "ETH/USD",
+  "sz_decimals": 8,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 100000,
+  "max_leverage": 25
+ },
+ {
+  "symbol": "EWY",
+  "market": "EWY/USD",
+  "sz_decimals": 6,
+  "min_size": 20000,
+  "lot_size": 10000,
+  "tick_size": 1000,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "FARTCOIN",
+  "market": "FARTCOIN/USD",
+  "sz_decimals": 4,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10,
+  "max_leverage": 3
+ },
+ {
+  "symbol": "GOLD",
+  "market": "GOLD/USD",
+  "sz_decimals": 8,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 100000,
+  "max_leverage": 25
+ },
+ {
+  "symbol": "GOOGL",
+  "market": "GOOGL/USD",
+  "sz_decimals": 7,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "HOOD",
+  "market": "HOOD/USD",
+  "sz_decimals": 7,
+  "min_size": 200000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "HYPE",
+  "market": "HYPE/USD",
+  "sz_decimals": 6,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 1000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "IBM",
+  "market": "IBM/USD",
+  "sz_decimals": 7,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "INTC",
+  "market": "INTC/USD",
+  "sz_decimals": 7,
+  "min_size": 200000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "KPEPE",
+  "market": "kPEPE/USD",
+  "sz_decimals": 2,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 1,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "LINK",
+  "market": "LINK/USD",
+  "sz_decimals": 6,
+  "min_size": 200000,
+  "lot_size": 10000,
+  "tick_size": 1000,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "LIT",
+  "market": "LIT/USD",
+  "sz_decimals": 4,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "MEGA",
+  "market": "MEGA/USD",
+  "sz_decimals": 4,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10,
+  "max_leverage": 3
+ },
+ {
+  "symbol": "META",
+  "market": "META/USD",
+  "sz_decimals": 7,
+  "min_size": 40000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "MRVL",
+  "market": "MRVL/USD",
+  "sz_decimals": 7,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "MSFT",
+  "market": "MSFT/USD",
+  "sz_decimals": 7,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "MSTR",
+  "market": "MSTR/USD",
+  "sz_decimals": 7,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "MU",
+  "market": "MU/USD",
+  "sz_decimals": 7,
+  "min_size": 20000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "NATGAS",
+  "market": "NATGAS/USD",
+  "sz_decimals": 5,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 100,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "NEAR",
+  "market": "NEAR/USD",
+  "sz_decimals": 5,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 100,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "NFLX",
+  "market": "NFLX/USD",
+  "sz_decimals": 6,
+  "min_size": 20000,
+  "lot_size": 10000,
+  "tick_size": 1000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "NVDA",
+  "market": "NVDA/USD",
+  "sz_decimals": 7,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "QCOM",
+  "market": "QCOM/USD",
+  "sz_decimals": 7,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "QQQ",
+  "market": "QQQ/USD",
+  "sz_decimals": 7,
+  "min_size": 40000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 30
+ },
+ {
+  "symbol": "SAMSUNG",
+  "market": "SAMSUNG/USD",
+  "sz_decimals": 7,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "SILVER",
+  "market": "SILVER/USD",
+  "sz_decimals": 6,
+  "min_size": 20000,
+  "lot_size": 10000,
+  "tick_size": 1000,
+  "max_leverage": 25
+ },
+ {
+  "symbol": "SKHYNIX",
+  "market": "SKHYNIX/USD",
+  "sz_decimals": 8,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 100000,
+  "max_leverage": 15
+ },
+ {
+  "symbol": "SNDK",
+  "market": "SNDK/USD",
+  "sz_decimals": 8,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 100000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "SOL",
+  "market": "SOL/USD",
+  "sz_decimals": 7,
+  "min_size": 200000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "SPCX",
+  "market": "SPCX/USD",
+  "sz_decimals": 7,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "SPY",
+  "market": "SPY/USD",
+  "sz_decimals": 7,
+  "min_size": 40000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 50
+ },
+ {
+  "symbol": "SUI",
+  "market": "SUI/USD",
+  "sz_decimals": 5,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 100,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "TAO",
+  "market": "TAO/USD",
+  "sz_decimals": 7,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "TRUMP",
+  "market": "TRUMP/USD",
+  "sz_decimals": 5,
+  "min_size": 40000,
+  "lot_size": 10000,
+  "tick_size": 100,
+  "max_leverage": 3
+ },
+ {
+  "symbol": "TSLA",
+  "market": "TSLA/USD",
+  "sz_decimals": 7,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 10
+ },
+ {
+  "symbol": "WLFI",
+  "market": "WLFI/USD",
+  "sz_decimals": 4,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "WTIOIL",
+  "market": "WTIOIL/USD",
+  "sz_decimals": 6,
+  "min_size": 20000,
+  "lot_size": 10000,
+  "tick_size": 1000,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "XPL",
+  "market": "XPL/USD",
+  "sz_decimals": 4,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 10,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "XRP",
+  "market": "XRP/USD",
+  "sz_decimals": 5,
+  "min_size": 100000,
+  "lot_size": 10000,
+  "tick_size": 100,
+  "max_leverage": 20
+ },
+ {
+  "symbol": "ZEC",
+  "market": "ZEC/USD",
+  "sz_decimals": 7,
+  "min_size": 50000,
+  "lot_size": 10000,
+  "tick_size": 10000,
+  "max_leverage": 5
+ },
+ {
+  "symbol": "ZRO",
+  "market": "ZRO/USD",
+  "sz_decimals": 5,
+  "min_size": 200000,
+  "lot_size": 10000,
+  "tick_size": 100,
+  "max_leverage": 5
+ }
+]

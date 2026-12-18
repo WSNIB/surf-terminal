@@ -1,0 +1,1532 @@
+{
+ "captured_at": "2026-11-13T23:34:46.941Z",
+ "base": "http://localhost:3001/api",
+ "symbol": "BTC",
+ "liq_map": {
+  "symbol": "BTC",
+  "available": true,
+  "is_estimate": true,
+  "timestamp": 1794612889057,
+  "price": 68155.37,
+  "price_source": "perp:gate",
+  "day_low": 67822,
+  "day_high": 69111,
+  "day_range_source": "perp:gate",
+  "day_range_label": "永续（Gate）当日高低，北京时间 0 点起",
+  "step": 1000,
+  "range_pct": 10,
+  "oi_usd": 14649073564.040916,
+  "oi_venue": "binance+okx+bybit+htx",
+  "long": {
+   "total_usd": 9021097823.435116,
+   "remaining_usd": 8898198371.53904,
+   "rows_usd": 9021097823.435116,
+   "book_usd": 14649073564.040916,
+   "range_pct": 10,
+   "scale": 14.728742217128353,
+   "raw_usd": 994590939.8159751,
+   "raw_to_oi": 0.47442860717157054,
+   "rows": [
+    {
+     "low": 67000,
+     "high": 68000,
+     "usd": 690446358.9667225,
+     "swept_frac": 0.178,
+     "remaining_usd": 567546907.0706459,
+     "dist_pct": -0.2279644289217348,
+     "share_pct": 6.378222684784701,
+     "cum_pct": 6.378222684784701,
+     "cum_oi_pct": 3.874285323160663,
+     "composition": [
+      {
+       "lev": 10,
+       "pct": 91.29077642407928
+      },
+      {
+       "lev": 5,
+       "pct": 6.923073599733762
+      }
+     ],
+     "swept_today_usd": 122899451.89607656,
+     "swept": true,
+     "cleared": false,
+     "major": false
+    },
+    {
+     "low": 66000,
+     "high": 67000,
+     "usd": 3007891014.480101,
+     "swept_frac": 0,
+     "remaining_usd": 3007891014.480101,
+     "dist_pct": -1.6952002461434739,
+     "share_pct": 33.80337107454095,
+     "cum_pct": 40.181593759325644,
+     "cum_oi_pct": 24.40726306629639,
+     "composition": [
+      {
+       "lev": 10,
+       "pct": 88.98748962490718
+      },
+      {
+       "lev": 5,
+       "pct": 6.3642323859759955
+      }
+     ],
+     "swept_today_usd": 0,
+     "swept": false,
+     "cleared": false,
+     "major": true
+    },
+    {
+     "low": 65000,
+     "high": 66000,
+     "usd": 1442009237.336044,
+     "swept_frac": 0,
+     "remaining_usd": 1442009237.336044,
+     "dist_pct": -3.1624360633652135,
+     "share_pct": 16.205631489946576,
+     "cum_pct": 56.38722524927222,
+     "cum_oi_pct": 34.25095202745872,
+     "composition": [
+      {
+       "lev": 10,
+       "pct": 54.248954984295416
+      },
+      {
+       "lev": 5,
+       "pct": 24.336182093989137
+      },
+      {
+       "lev": 20,
+       "pct": 21.40878527527573
+      }
+     ],
+     "swept_today_usd": 0,
+     "swept": false,
+     "cleared": false,
+     "major": true
+    },
+    {
+     "low": 64000,
+     "high": 65000,
+     "usd": 1715310461.4179192,
+     "swept_frac": 0,
+     "remaining_usd": 1715310461.4179192,
+     "dist_pct": -4.629671880586953,
+     "share_pct": 19.277053508992942,
+     "cum_pct": 75.66427875826517,
+     "cum_oi_pct": 45.96029633458604,
+     "composition": [
+      {
+       "lev": 10,
+       "pct": 56.519515015431296
+      },
+      {
+       "lev": 5,
+       "pct": 43.480484984568704
+      }
+     ],
+     "swept_today_usd": 0,
+     "swept": false,
+     "cleared": false,
+     "major": true
+    },
+    {
+     "low": 63000,
+     "high": 64000,
+     "usd": 436277321.88443065,
+     "swept_frac": 0,
+     "remaining_usd": 436277321.88443065,
+     "dist_pct": -6.096907697808692,
+     "share_pct": 4.90298489276062,
+     "cum_pct": 80.56726365102578,
+     "cum_oi_pct": 48.93848686641162,
+     "composition": [
+      {
+       "lev": 5,
+       "pct": 100
+      }
+     ],
+     "swept_today_usd": 0,
+     "swept": false,
+     "cleared": false,
+     "major": false
+    },
+    {
+     "low": 62000,
+     "high": 63000,
+     "usd": 1001063039.5285429,
+     "swept_frac": 0,
+     "remaining_usd": 1001063039.5285429,
+     "dist_pct": -7.56414351503043,
+     "share_pct": 11.250176695660677,
+     "cum_pct": 91.81744034668647,
+     "cum_oi_pct": 55.77211382003586,
+     "composition": [
+      {
+       "lev": 5,
+       "pct": 59.740185420751565
+      },
+      {
+       "lev": 10,
+       "pct": 40.25981457924843
+      }
+     ],
+     "swept_today_usd": 0,
+     "swept": false,
+     "cleared": false,
+     "major": false
+    },
+    {
+     "low": 61000,
+     "high": 62000,
+     "usd": 728100389.8213562,
+     "swept_frac": 0,
+     "remaining_usd": 728100389.8213562,
+     "dist_pct": -9.03137933225217,
+     "share_pct": 8.182559653313543,
+     "cum_pct": 100,
+     "cum_oi_pct": 60.74239666173463,
+     "composition": [
+      {
+       "lev": 5,
+       "pct": 99.9578710868657
+      }
+     ],
+     "swept_today_usd": 0,
+     "swept": false,
+     "cleared": false,
+     "major": false
+    }
+   ],
+   "biggest": {
+    "low": 66000,
+    "high": 67000,
+    "usd": 3007891014.480101,
+    "swept_frac": 0,
+    "remaining_usd": 3007891014.480101,
+    "dist_pct": -1.6952002461434739,
+    "share_pct": 33.80337107454095,
+    "cum_pct": 40.181593759325644,
+    "cum_oi_pct": 24.40726306629639,
+    "composition": [
+     {
+      "lev": 10,
+      "pct": 88.98748962490718
+     },
+     {
+      "lev": 5,
+      "pct": 6.3642323859759955
+     }
+    ],
+    "swept_today_usd": 0,
+    "swept": false,
+    "cleared": false,
+    "major": true
+   }
+  },
+  "short": {
+   "total_usd": 590899911.220583,
+   "remaining_usd": 590899911.220583,
+   "rows_usd": 590899911.220583,
+   "book_usd": 14649073564.040916,
+   "range_pct": 10,
+   "scale": 6.489932435829982,
+   "raw_usd": 2257199702.598673,
+   "raw_to_oi": 1.0767040681167999,
+   "rows": [
+    {
+     "low": 71000,
+     "high": 72000,
+     "usd": 45420555.234462395,
+     "swept_frac": 0,
+     "remaining_usd": 45420555.234462395,
+     "dist_pct": 4.173743022743483,
+     "share_pct": 7.6866749126159375,
+     "cum_pct": 7.6866749126159375,
+     "cum_oi_pct": 0.3100575270913803,
+     "composition": [
+      {
+       "lev": 25,
+       "pct": 99.7449373869992
+      }
+     ],
+     "swept_today_usd": 0,
+     "swept": false,
+     "cleared": false,
+     "major": true
+    },
+    {
+     "low": 72000,
+     "high": 73000,
+     "usd": 157650250.57958722,
+     "swept_frac": 0,
+     "remaining_usd": 157650250.57958722,
+     "dist_pct": 5.640978839965221,
+     "share_pct": 26.679687640152032,
+     "cum_pct": 34.36636255276797,
+     "cum_oi_pct": 1.3862365079012748,
+     "composition": [
+      {
+       "lev": 20,
+       "pct": 96.55310769228869
+      }
+     ],
+     "swept_today_usd": 0,
+     "swept": false,
+     "cleared": false,
+     "major": true
+    },
+    {
+     "low": 73000,
+     "high": 74000,
+     "usd": 18171499.41185004,
+     "swept_frac": 0,
+     "remaining_usd": 18171499.41185004,
+     "dist_pct": 7.10821465718696,
+     "share_pct": 3.0752245967196665,
+     "cum_pct": 37.44158714948764,
+     "cum_oi_pct": 1.5102818909243734,
+     "composition": [
+      {
+       "lev": 25,
+       "pct": 100
+      }
+     ],
+     "swept_today_usd": 0,
+     "swept": false,
+     "cleared": false,
+     "major": false
+    },
+    {
+     "low": 74000,
+     "high": 75000,
+     "usd": 369657605.99468327,
+     "swept_frac": 0,
+     "remaining_usd": 369657605.99468327,
+     "dist_pct": 8.5754504744087,
+     "share_pct": 62.558412850512354,
+     "cum_pct": 100,
+     "cum_oi_pct": 4.0337015759895225,
+     "composition": [
+      {
+       "lev": 20,
+       "pct": 71.86141278437678
+      },
+      {
+       "lev": 25,
+       "pct": 28.10202383138186
+      }
+     ],
+     "swept_today_usd": 0,
+     "swept": false,
+     "cleared": false,
+     "major": true
+    }
+   ],
+   "biggest": {
+    "low": 74000,
+    "high": 75000,
+    "usd": 369657605.99468327,
+    "swept_frac": 0,
+    "remaining_usd": 369657605.99468327,
+    "dist_pct": 8.5754504744087,
+    "share_pct": 62.558412850512354,
+    "cum_pct": 100,
+    "cum_oi_pct": 4.0337015759895225,
+    "composition": [
+     {
+      "lev": 20,
+      "pct": 71.86141278437678
+     },
+     {
+      "lev": 25,
+      "pct": 28.10202383138186
+     }
+    ],
+    "swept_today_usd": 0,
+    "swept": false,
+    "cleared": false,
+    "major": true
+   }
+  },
+  "model": {
+   "source": "Gate 永续 1h 持仓 + 1h K 线",
+   "window_days": 30,
+   "high_lev_ttl_h": 24,
+   "hours": 721,
+   "from_ts": 1792022400,
+   "leverages": [
+    {
+     "lev": 3,
+     "weight_pct": 5.000000000000001
+    },
+    {
+     "lev": 5,
+     "weight_pct": 20.000000000000004
+    },
+    {
+     "lev": 10,
+     "weight_pct": 35
+    },
+    {
+     "lev": 20,
+     "weight_pct": 30.000000000000004
+    },
+    {
+     "lev": 25,
+     "weight_pct": 10.000000000000002
+    }
+   ],
+   "leverage_cap": 25,
+   "contract_max_leverage": 200,
+   "is_stock_perp": false,
+   "raw_to_oi": {
+    "long": 0.47442860717157054,
+    "short": 1.0767040681167999,
+    "basis": "Gate 模型存活仓位 ÷ Gate 单边 OI（position_size × quanto × mark）"
+   },
+   "mmr_pct": 0.3,
+   "gate_oi_usd": 2096397486.959076,
+   "market_oi_usd": 14649073564.040916,
+   "oi_venues": [
+    {
+     "venue": "binance",
+     "name": "Binance",
+     "pair": "BTC/USDT",
+     "usd": 6711251576.173708,
+     "included": true,
+     "method": "open_interest_usd",
+     "funding_rate": 0.00006013,
+     "mark": 68200.20052174
+    },
+    {
+     "venue": "okx",
+     "name": "OKX",
+     "pair": "BTC/USDT",
+     "usd": 2294553317.7600102,
+     "included": true,
+     "method": "open_interest_usd",
+     "funding_rate": 0.0000426131168775,
+     "mark": null
+    },
+    {
+     "venue": "bybit",
+     "name": "Bybit",
+     "pair": "BTC/USDT",
+     "usd": 4709460264.57,
+     "included": true,
+     "method": "open_interest_usd",
+     "funding_rate": 0.00004798,
+     "mark": 68206
+    },
+    {
+     "venue": "bitget",
+     "name": "Bitget",
+     "pair": "BTC/USDT",
+     "usd": null,
+     "included": false,
+     "amount": 37774.01280000005,
+     "ref_usd": 2576195247.4707766,
+     "method": "none",
+     "note": "只给持仓币数、没有 open_interest_usd，不计入合计（右侧为币数×标记价的参考值）",
+     "funding_rate": 0.000063,
+     "mark": null
+    },
+    {
+     "venue": "htx",
+     "name": "HTX",
+     "pair": "BTC/USDT",
+     "usd": 933808405.5372,
+     "included": true,
+     "method": "open_interest_usd",
+     "funding_rate": 0.0001,
+     "mark": null
+    },
+    {
+     "venue": "gate",
+     "name": "Gate",
+     "pair": "BTC/USDT",
+     "usd": null,
+     "included": false,
+     "amount": null,
+     "ref_usd": null,
+     "method": "none",
+     "note": "没有 open_interest_usd",
+     "funding_rate": null,
+     "mark": 68209.6
+    }
+   ],
+   "oi_source": "live",
+   "scale_long": 14.728742217128353,
+   "scale_short": 6.489932435829982,
+   "scaled": true,
+   "scale_source": "live"
+  },
+  "closure": {
+   "oi_usd": 14649073564.040916,
+   "long_total_usd": 9021097823.435116,
+   "short_total_usd": 590899911.220583,
+   "long_ok": true,
+   "short_ok": true,
+   "symmetric": true,
+   "ok": true
+  },
+  "asserts": {
+   "ok": true,
+   "passed": 10,
+   "failures": [],
+   "invariants": {
+    "checked": true,
+    "violations": []
+   }
+  }
+ },
+ "longshort": {
+  "symbol": "BTC",
+  "exchange": "binance",
+  "asserts": {
+   "ok": true,
+   "passed": 2,
+   "failures": [],
+   "invariants": {
+    "checked": true,
+    "violations": []
+   }
+  },
+  "timestamp": 1794612894025,
+  "available": true,
+  "spot": {
+   "bid_usd": 1124481.6783887998,
+   "ask_usd": 137604.30694769998,
+   "bid_share": 0.8909707353172045,
+   "ask_share": 0.10902926468279549,
+   "imbalance": 0.781941470634409,
+   "top_bid_wall_usd": 433310.00184,
+   "top_ask_wall_usd": 28014.879842500002,
+   "band_pct": 0.02,
+   "mid_price": 68184.005,
+   "levels": 50,
+   "pair": "BTC/USDT"
+  },
+  "perp_positions": {
+   "oi_usd": 14649073564.040916,
+   "oi_venue": "binance+okx+bybit+htx",
+   "oi_basis": "单边名义：各所 open_interest_usd 求和",
+   "oi_venues": [
+    {
+     "venue": "binance",
+     "name": "Binance",
+     "usd": 6711251576.173708,
+     "ref_usd": null,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "okx",
+     "name": "OKX",
+     "usd": 2294553317.7600102,
+     "ref_usd": null,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "bybit",
+     "name": "Bybit",
+     "usd": 4709460264.57,
+     "ref_usd": null,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "bitget",
+     "name": "Bitget",
+     "usd": null,
+     "ref_usd": 2576195247.4707766,
+     "included": false,
+     "note": "只给持仓币数、没有 open_interest_usd，不计入合计（右侧为币数×标记价的参考值）"
+    },
+    {
+     "venue": "htx",
+     "name": "HTX",
+     "usd": 933808405.5372,
+     "ref_usd": null,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "gate",
+     "name": "Gate",
+     "usd": null,
+     "ref_usd": null,
+     "included": false,
+     "note": "没有 open_interest_usd"
+    }
+   ],
+   "long_notional_usd": 14649073564.040916,
+   "short_notional_usd": 14649073564.040916,
+   "position_lsr": 0.9324,
+   "position_lsr_label": "持仓额比（多头持仓额 / 空头持仓额，看板口径）",
+   "long_short_ratio": 0.9324,
+   "long_usd": 7068306867.68358,
+   "short_usd": 7580766696.357336,
+   "split_basis": "position_lsr",
+   "long_share": 0.48250879735044505,
+   "short_share": 0.517491202649555,
+   "funding_rate": 0.000056750000000000004,
+   "funding_venue": "全网看板加权",
+   "volume_24h_usd": 86634126064.2714,
+   "account_lsr": 3.1511,
+   "account_lsr_label": "账户数比（多头账户数 / 空头账户数）",
+   "updated_at": 1794612888,
+   "account_lsr_venue": "binance"
+  },
+  "perp_book": {
+   "bid_usd": 770922.9478999999,
+   "ask_usd": 437292.97349999985,
+   "bid_share": 0.638067198292426,
+   "ask_share": 0.3619328017075739,
+   "imbalance": 0.2761343965848521,
+   "top_bid_wall_usd": 458599.5183,
+   "top_ask_wall_usd": 152268.76979999998,
+   "band_pct": 0.02,
+   "mid_price": 68152.75,
+   "levels": 50,
+   "pair": "BTC/USDT"
+  },
+  "liquidation": null
+ },
+ "positioning": {
+  "symbol": "BTC",
+  "timestamp": 1794612894411,
+  "available": true,
+  "hyperliquid": {
+   "name": "BTC",
+   "max_leverage": 40,
+   "oracle_px": 68184,
+   "mark_px": 68146.2,
+   "mid_px": 68149.5,
+   "oi_coins": 39857.943,
+   "oi_usd": 2716167355.2665997,
+   "funding": -0.0000057256,
+   "premium": -0.0004986507,
+   "volume_24h_usd": 5289723514.971308,
+   "prev_day_px": 71377,
+   "change_24h_pct": -4.526388052173673,
+   "listed": true
+  },
+  "network": {
+   "source": "venues",
+   "oi_usd": 14649073564.040916,
+   "oi_venue": "binance+okx+bybit+htx",
+   "oi_basis": "单边名义：各所 open_interest_usd 求和（多头名义 = 空头名义 = OI）",
+   "oi_venues": [
+    {
+     "venue": "binance",
+     "name": "Binance",
+     "usd": 6711251576.173708,
+     "ref_usd": null,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "okx",
+     "name": "OKX",
+     "usd": 2294553317.7600102,
+     "ref_usd": null,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "bybit",
+     "name": "Bybit",
+     "usd": 4709460264.57,
+     "ref_usd": null,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "bitget",
+     "name": "Bitget",
+     "usd": null,
+     "ref_usd": 2576195247.4707766,
+     "included": false,
+     "note": "只给持仓币数、没有 open_interest_usd，不计入合计（右侧为币数×标记价的参考值）"
+    },
+    {
+     "venue": "htx",
+     "name": "HTX",
+     "usd": 933808405.5372,
+     "ref_usd": null,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "gate",
+     "name": "Gate",
+     "usd": null,
+     "ref_usd": null,
+     "included": false,
+     "note": "没有 open_interest_usd"
+    }
+   ],
+   "lsr": 0.9324,
+   "lsr_kind": "position_lsr",
+   "position_lsr": 0.9324,
+   "lsr_label": "持仓额比（看板口径）",
+   "split_basis": "position_lsr",
+   "long_usd": 7068306867.68358,
+   "short_usd": 7580766696.357336,
+   "long_share": 0.48250879735044505,
+   "short_share": 0.517491202649555,
+   "funding_rate": 0.000056750000000000004,
+   "funding_venue": "全网看板加权",
+   "volume_24h_usd": 86634126064.2714
+  },
+  "oi_flow": [
+   {
+    "key": "1m",
+    "label": "1分钟",
+    "available": false,
+    "source": "okx_history",
+    "oi_venue": "okx",
+    "oi_delta_venue": "okx",
+    "reason": "OKX 历史最细 5 分钟"
+   },
+   {
+    "key": "5m",
+    "label": "5分钟",
+    "available": true,
+    "long_delta": 0,
+    "short_delta": 0,
+    "oi_delta": 0,
+    "oi_venue": "okx",
+    "oi_delta_venue": "okx",
+    "oi_now_usd": 3384906480.8346,
+    "oi_pct": 0,
+    "basis": "usd",
+    "age_sec": 288,
+    "source": "okx_history"
+   },
+   {
+    "key": "15m",
+    "label": "15分钟",
+    "available": true,
+    "long_delta": 2059914.9749026299,
+    "short_delta": 681923.8805971146,
+    "oi_delta": 2741838.8554997444,
+    "oi_venue": "okx",
+    "oi_delta_venue": "okx",
+    "oi_now_usd": 3384906480.8346,
+    "oi_pct": 0.08106757493318018,
+    "basis": "usd",
+    "age_sec": 588,
+    "source": "okx_history"
+   },
+   {
+    "key": "30m",
+    "label": "30分钟",
+    "available": true,
+    "long_delta": 2151789.8308873177,
+    "short_delta": 712338.5623124838,
+    "oi_delta": 2864128.3931999207,
+    "oi_venue": "okx",
+    "oi_delta_venue": "okx",
+    "oi_now_usd": 3384906480.8346,
+    "oi_pct": 0.08468635501066579,
+    "basis": "usd",
+    "age_sec": 1188,
+    "source": "okx_history"
+   },
+   {
+    "key": "1h",
+    "label": "1小时",
+    "available": true,
+    "long_delta": 352277.58292770386,
+    "short_delta": 116619.61747181416,
+    "oi_delta": 468897.20039987564,
+    "oi_venue": "okx",
+    "oi_delta_venue": "okx",
+    "oi_now_usd": 3384906480.8346,
+    "oi_pct": 0.01385450872746219,
+    "basis": "usd",
+    "age_sec": 2088,
+    "source": "okx_history"
+   },
+   {
+    "key": "4h",
+    "label": "4小时",
+    "available": true,
+    "long_delta": -5345903.167870045,
+    "short_delta": -11198646.54342997,
+    "oi_delta": -16544549.711299896,
+    "oi_venue": "okx",
+    "oi_delta_venue": "okx",
+    "oi_now_usd": 3384906480.8346,
+    "oi_pct": -0.4863968219070536,
+    "basis": "usd",
+    "age_sec": 7488,
+    "source": "okx_history"
+   },
+   {
+    "key": "24h",
+    "label": "24小时",
+    "available": true,
+    "long_delta": -77181093.15279293,
+    "short_delta": -25550389.79410708,
+    "oi_delta": -102731482.94689989,
+    "oi_venue": "okx",
+    "oi_delta_venue": "okx",
+    "oi_now_usd": 3384906480.8346,
+    "oi_pct": -2.945589078159716,
+    "basis": "usd",
+    "age_sec": 43488,
+    "source": "okx_history"
+   }
+  ],
+  "oi_flow_source": "okx_history",
+  "oi_flow_venue": "okx",
+  "oi_flow_oi_usd": 3384906480.8346,
+  "oi_flow_note": "OI 变化只用 OKX 自己的持仓历史（美元口径），不按倍数放大成全网；全网 OI 见 network.oi_usd",
+  "liquidation": {
+   "windows": [
+    {
+     "key": "1h",
+     "label": "1小时",
+     "scope": "Binance",
+     "long": 2946908.76,
+     "short": 369419.32
+    },
+    {
+     "key": "4h",
+     "label": "4小时",
+     "scope": "Binance",
+     "long": 6419952.09,
+     "short": 461023.89
+    },
+    {
+     "key": "24h",
+     "label": "24小时",
+     "scope": "Binance",
+     "long": 243246484.46999997,
+     "short": 22174403.84
+    }
+   ],
+   "total_24h": {
+    "long": 243246484.46999997,
+    "short": 22174403.84,
+    "total": 265420888.30999997,
+    "scope": "Binance"
+   },
+   "chart_scope": "Binance",
+   "scope_note": "1h/4h 来自小时清算图（Binance 单所）；24h 合计来自各所清算榜（Binance），两者口径不同不能相减",
+   "venues": [],
+   "has_chart": true
+  },
+  "liq_levels": {
+   "available": true,
+   "window_days": 1,
+   "window_hours": 24,
+   "long_bands": [
+    {
+     "low": 68574.3967916837,
+     "high": 68848.69437885043,
+     "center": 68711.54558526707,
+     "usd": 19460372.74318887,
+     "count": 93
+    },
+    {
+     "low": 67751.5040301835,
+     "high": 68025.80161735023,
+     "center": 67888.65282376687,
+     "usd": 16262004.425096827,
+     "count": 73
+    },
+    {
+     "low": 68300.09920451696,
+     "high": 68574.39679168368,
+     "center": 68437.24799810033,
+     "usd": 12263238.247836618,
+     "count": 133
+    },
+    {
+     "low": 67477.20644301675,
+     "high": 67751.50403018348,
+     "center": 67614.35523660012,
+     "usd": 9735256.231017185,
+     "count": 79
+    },
+    {
+     "low": 68025.80161735023,
+     "high": 68300.09920451696,
+     "center": 68162.9504109336,
+     "usd": 9182887.772676174,
+     "count": 141
+    },
+    {
+     "low": 69122.99196601717,
+     "high": 69397.2895531839,
+     "center": 69260.14075960054,
+     "usd": 7778588.642483338,
+     "count": 45
+    }
+   ],
+   "short_bands": [
+    {
+     "low": 68848.69437885043,
+     "high": 69122.99196601716,
+     "center": 68985.8431724338,
+     "usd": 3844468.726843179,
+     "count": 42
+    },
+    {
+     "low": 68574.3967916837,
+     "high": 68848.69437885043,
+     "center": 68711.54558526707,
+     "usd": 2845203.0388482707,
+     "count": 49
+    },
+    {
+     "low": 68300.09920451696,
+     "high": 68574.39679168368,
+     "center": 68437.24799810033,
+     "usd": 1680000.4517499998,
+     "count": 26
+    },
+    {
+     "low": 69122.99196601717,
+     "high": 69397.2895531839,
+     "center": 69260.14075960054,
+     "usd": 1342952.55965581,
+     "count": 27
+    },
+    {
+     "low": 67477.20644301675,
+     "high": 67751.50403018348,
+     "center": 67614.35523660012,
+     "usd": 1016240.59,
+     "count": 1
+    },
+    {
+     "low": 69671.58714035063,
+     "high": 69945.88472751736,
+     "center": 69808.735933934,
+     "usd": 912574.3289856798,
+     "count": 23
+    }
+   ],
+   "long_weighted_px": 68507.0326408128,
+   "short_weighted_px": 68944.03875667913,
+   "band_pct": 0.004,
+   "long_usd": 88270205.32687975,
+   "short_usd": 13771613.35464171,
+   "total_usd": 102041818.68152146,
+   "count": 929,
+   "min_usd": 10000,
+   "venues": [
+    "Binance",
+    "OKX",
+    "Gate",
+    "Bitget",
+    "Aster",
+    "Lighter"
+   ],
+   "window": {
+    "newest_ts": 1794612521,
+    "oldest_ts": 1794530172
+   },
+   "span_hours": 23,
+   "cutoff_ts": 1794526488,
+   "sample_note": "每所取窗口内金额最大的前 200 笔（单笔 ≥ $10,000），是逐笔样本，不等于全市场清算总额"
+  },
+  "liq_shift": null,
+  "liq_window": 1,
+  "taker_flow": {
+   "latest_ts": 1794612600,
+   "buy_1h": 162220.03,
+   "sell_1h": 129294.51999999999,
+   "buy_share_1h": 0.5564731846146274,
+   "buy_share_4h": 0.47910446818151553,
+   "buy_24h": 0
+  },
+  "signals": [
+   {
+    "key": "funding",
+    "label": "资金费率",
+    "value": "-0.0006%",
+    "tone": "neutral",
+    "note": "空头付多头，年化约 -1%，空头持仓成本偏高"
+   },
+   {
+    "key": "quadrant",
+    "label": "价仓关系（1h）",
+    "value": "价 -0.09% / 仓 +0.5M",
+    "tone": "neutral",
+    "note": "价跌仓增：下跌伴随新增空头，空头在加码"
+   },
+   {
+    "key": "liq_imbalance",
+    "label": "24h 爆仓结构",
+    "value": "多 92% / 空 8%",
+    "tone": "bull",
+    "note": "多头被大量清洗，下跌中的杠杆已出清，短线反弹阻力减小"
+   },
+   {
+    "key": "nearest_cluster",
+    "label": "最近清算带",
+    "value": "下方 -0.4% / 上方 +0.4%",
+    "tone": "neutral",
+    "note": "价格接近大额清算带时波动会放大：下方密集带被击穿易触发连环强平，上方密集带被扫过易引发空头挤压"
+   },
+   {
+    "key": "taker",
+    "label": "1h 主动成交",
+    "value": "买 55.6% / 卖 44.4%",
+    "tone": "bull",
+    "note": "主动买单占优，短线买盘积极"
+   }
+  ],
+  "key_levels": {
+   "price": 68156.5,
+   "high_24h": 71493.6,
+   "low_24h": 67445,
+   "high_7d": 76216.8,
+   "low_7d": 67445,
+   "atr_1h": 558.5428571428565,
+   "atr_pct": 0.819500498327902,
+   "candles": 200
+  },
+  "risk_plan": {
+   "risk_pct": 1,
+   "atr_1h": 558.5428571428565,
+   "plans": [
+    {
+     "atr_mult": 0.5,
+     "stop_pct": 0.409750249163951,
+     "stop_price_long": 67877.22857142857,
+     "stop_price_short": 68435.77142857143,
+     "lev": 5,
+     "notional_pct": 244.05110235817716,
+     "margin_pct": 48.81022047163543,
+     "feasible": true
+    },
+    {
+     "atr_mult": 0.5,
+     "stop_pct": 0.409750249163951,
+     "stop_price_long": 67877.22857142857,
+     "stop_price_short": 68435.77142857143,
+     "lev": 10,
+     "notional_pct": 244.05110235817716,
+     "margin_pct": 24.405110235817716,
+     "feasible": true
+    },
+    {
+     "atr_mult": 0.5,
+     "stop_pct": 0.409750249163951,
+     "stop_price_long": 67877.22857142857,
+     "stop_price_short": 68435.77142857143,
+     "lev": 20,
+     "notional_pct": 244.05110235817716,
+     "margin_pct": 12.202555117908858,
+     "feasible": true
+    },
+    {
+     "atr_mult": 1,
+     "stop_pct": 0.819500498327902,
+     "stop_price_long": 67597.95714285714,
+     "stop_price_short": 68715.04285714286,
+     "lev": 5,
+     "notional_pct": 122.02555117908858,
+     "margin_pct": 24.405110235817716,
+     "feasible": true
+    },
+    {
+     "atr_mult": 1,
+     "stop_pct": 0.819500498327902,
+     "stop_price_long": 67597.95714285714,
+     "stop_price_short": 68715.04285714286,
+     "lev": 10,
+     "notional_pct": 122.02555117908858,
+     "margin_pct": 12.202555117908858,
+     "feasible": true
+    },
+    {
+     "atr_mult": 1,
+     "stop_pct": 0.819500498327902,
+     "stop_price_long": 67597.95714285714,
+     "stop_price_short": 68715.04285714286,
+     "lev": 20,
+     "notional_pct": 122.02555117908858,
+     "margin_pct": 6.101277558954429,
+     "feasible": true
+    }
+   ]
+  },
+  "leverage_guide": {
+   "entry": 68146.2,
+   "mmr_pct": 0.5,
+   "levels": [
+    {
+     "lev": 5,
+     "margin_pct": 20,
+     "long_liq": 54857.691,
+     "short_liq": 81434.709,
+     "long_liq_dist_pct": 19.499999999999996,
+     "short_liq_dist_pct": 19.50000000000001
+    },
+    {
+     "lev": 10,
+     "margin_pct": 10,
+     "long_liq": 61672.311,
+     "short_liq": 74620.089,
+     "long_liq_dist_pct": 9.499999999999995,
+     "short_liq_dist_pct": 9.500000000000016
+    },
+    {
+     "lev": 20,
+     "margin_pct": 5,
+     "long_liq": 65079.62099999999,
+     "short_liq": 71212.77900000001,
+     "long_liq_dist_pct": 4.500000000000007,
+     "short_liq_dist_pct": 4.500000000000019
+    }
+   ]
+  },
+  "data_updated_at": {
+   "hyperliquid": 1794612894411,
+   "network": 1794612888,
+   "candles_last": 1794610800
+  },
+  "asserts": {
+   "ok": true,
+   "passed": 8,
+   "failures": [],
+   "invariants": {
+    "checked": true,
+    "violations": []
+   }
+  }
+ },
+ "contract": {
+  "symbol": "BTC",
+  "as_of": "2026-11-13T23:34:59Z",
+  "spot": {
+   "last": 68184,
+   "close": null,
+   "chg_pct": -4.46,
+   "high": 71514.01,
+   "low": 67568,
+   "volume": 29639
+  },
+  "perp": {
+   "mark": 68152.8,
+   "basis_vs_close_pct": null,
+   "basis_vs_ext_pct": null,
+   "basis_anchor": "last",
+   "basis_anchor_px": 68184,
+   "basis_session": "regular",
+   "basis_label": "vs 现价",
+   "basis_pct": -0.05,
+   "funding_rate": 0.00006013,
+   "funding_venue": "binance",
+   "funding_ann_pct": 6.58,
+   "oi_usd": 14649073564,
+   "oi_venue": "binance+okx+bybit+htx",
+   "oi_change": {
+    "oi_venue": "okx",
+    "oi_delta_venue": "okx",
+    "oi_usd": 2293245309,
+    "oi_usd_24h_ago": 2646784668,
+    "oi_delta_24h_okx": -353539359,
+    "usd_pct": -13.36,
+    "qty_pct": -9.18,
+    "note": "OKX 单所：OI 与 24h 变化同一家交易所；全网 OI 没有公开的小时级历史"
+   }
+  },
+  "positioning": {
+   "account_lsr": 3.15,
+   "account_lsr_label": "账户数比（多头账户 / 空头账户，按人头）",
+   "account_lsr_venue": "binance",
+   "position_lsr": 0.93,
+   "position_lsr_label": "持仓额比（多头持仓额 / 空头持仓额，看板口径）",
+   "lsr": 3.15,
+   "density": 0.4725,
+   "density_formula": "Σladder.long.usd / Σladder.short.usd（任一侧为空 → null，并给 density_reason）",
+   "density_reason": null,
+   "density_reason_detail": null,
+   "density_pm10": 0.4725,
+   "long_fuel_pm10_usd": 589140885,
+   "short_fuel_pm10_usd": 1246940234
+  },
+  "ladder": {
+   "long": [
+    {
+     "lo": 67000,
+     "hi": 68000,
+     "usd": 93616613,
+     "lev_mix": {
+      "25x": 0.5
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 11.9
+    },
+    {
+     "lo": 66000,
+     "hi": 67000,
+     "usd": 212298618,
+     "lev_mix": {
+      "20x": 0.37
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 26.9
+    },
+    {
+     "lo": 65000,
+     "hi": 66000,
+     "usd": 114072342,
+     "lev_mix": {
+      "20x": 0.6
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 14.5
+    },
+    {
+     "lo": 64000,
+     "hi": 65000,
+     "usd": 31700219,
+     "lev_mix": {
+      "10x": 0.96
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 4
+    },
+    {
+     "lo": 63000,
+     "hi": 64000,
+     "usd": 40122536,
+     "lev_mix": {
+      "10x": 0.94
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 5.1
+    },
+    {
+     "lo": 62000,
+     "hi": 63000,
+     "usd": 86956914,
+     "lev_mix": {
+      "10x": 0.94
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 11
+    },
+    {
+     "lo": 61000,
+     "hi": 62000,
+     "usd": 10373643,
+     "lev_mix": {
+      "5x": 0.76
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 1.3
+    }
+   ],
+   "short": [
+    {
+     "lo": 68000,
+     "hi": 69000,
+     "usd": 4690240,
+     "lev_mix": {
+      "50x": 1
+     },
+     "xv": "0/3",
+     "xv_venues": [],
+     "confirmed": false,
+     "book_usd": 0,
+     "fuel_x_book": null
+    },
+    {
+     "lo": 69000,
+     "hi": 70000,
+     "usd": 34580601,
+     "lev_mix": {
+      "50x": 1
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 5.4
+    },
+    {
+     "lo": 70000,
+     "hi": 71000,
+     "usd": 191810314,
+     "lev_mix": {
+      "25x": 0.72
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 29.8
+    },
+    {
+     "lo": 71000,
+     "hi": 72000,
+     "usd": 308103699,
+     "lev_mix": {
+      "20x": 0.6
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 47.9
+    },
+    {
+     "lo": 72000,
+     "hi": 73000,
+     "usd": 152885530,
+     "lev_mix": {
+      "20x": 0.64
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 23.8
+    },
+    {
+     "lo": 73000,
+     "hi": 74000,
+     "usd": 209523538,
+     "lev_mix": {
+      "25x": 0.68
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 32.6
+    },
+    {
+     "lo": 74000,
+     "hi": 75000,
+     "usd": 345346311,
+     "lev_mix": {
+      "20x": 0.46
+     },
+     "xv": "3/3",
+     "xv_venues": [
+      "binance",
+      "okx",
+      "bybit"
+     ],
+     "confirmed": true,
+     "book_usd": null,
+     "fuel_x_book": 53.7
+    }
+   ],
+   "long_bands_total": 7,
+   "short_bands_total": 7,
+   "long_unavailable": null,
+   "short_unavailable": null,
+   "long_sum_usd": 589140885,
+   "short_sum_usd": 1246940233
+  },
+  "realized_liq": {
+   "today_long_usd": 243246484,
+   "today_short_usd": 22174404,
+   "largest": {
+    "ex": "Binance",
+    "side": "long",
+    "px": 67898.79,
+    "usd": 1357976
+   },
+   "venue": "binance",
+   "scope_label": "Binance 单所 · 今日（UTC 00:00 起）",
+   "all_market_24h": null
+  },
+  "meta": {
+   "model": "newpos_lsr_lev_v2",
+   "window_days": 30,
+   "is_estimate": true,
+   "confidence": "high",
+   "contract_version": "1.1",
+   "confidence_by_side": {
+    "long": "high",
+    "short": "high"
+   },
+   "confidence_reasons": [
+    "多头模型/实际 = 1.10，在 1/3–3 倍内",
+    "空头模型/实际 = 1.27，在 1/3–3 倍内"
+   ],
+   "calibrated": true,
+   "perp_venue": "binance BTC/USDT",
+   "oi_venue": "binance+okx+bybit+htx",
+   "oi_venues": [
+    {
+     "venue": "binance",
+     "usd": 6711251576,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "okx",
+     "usd": 2294553318,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "bybit",
+     "usd": 4709460265,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "bitget",
+     "usd": null,
+     "included": false,
+     "note": "只给持仓币数、没有 open_interest_usd，不计入合计（右侧为币数×标记价的参考值）"
+    },
+    {
+     "venue": "htx",
+     "usd": 933808406,
+     "included": true,
+     "note": null
+    },
+    {
+     "venue": "gate",
+     "usd": null,
+     "included": false,
+     "note": "没有 open_interest_usd"
+    }
+   ],
+   "oi_delta_venue": "okx",
+   "oi_sum_usd": 14649073564,
+   "oi_sum3_usd": 13715265159,
+   "funding_venue": "binance",
+   "funding_interval_h": 8,
+   "basis_anchor": "last",
+   "basis_session": "regular",
+   "basis_label": "vs 现价",
+   "day_range_source": "spot:binance",
+   "day_range_label": "现货 24h 高低（不是永续）",
+   "spot_session": "24/7",
+   "ext_hours": null,
+   "ladder_bucket": 1000,
+   "ladder_range_pct": 10,
+   "lev_cap": 50,
+   "lev_cap_source": "加密永续：模型杠杆档 50/25/20/10/5/3/2x 的最高档",
+   "today_tz": "UTC",
+   "xv_rule": "同一价位（±1 档容差）在本所是显著档（≥ 本所同侧最大档的 25%），且 ≥2 所成立才算确认",
+   "xv_bias": {
+    "5%": {
+     "per": {
+      "binance": -0.664,
+      "okx": -0.646,
+      "bybit": -0.66
+     },
+     "agree": 3,
+     "of": 3,
+     "consistent": true
+    },
+    "10%": {
+     "per": {
+      "binance": -0.405,
+      "okx": -0.445,
+      "bybit": -0.464
+     },
+     "agree": 3,
+     "of": 3,
+     "consistent": true
+    }
+   },
+   "today_since": "2026-11-13T00:00:00Z",
+   "notes": [
+    "ladder.long ±10% 内只有 7 档",
+    "ladder.short ±10% 内只有 7 档",
+    "ladder.short 有 1 档未获 ≥2 所确认（confirmed: false）"
+   ]
+  },
+  "asserts": {
+   "ok": true,
+   "passed": 9,
+   "failures": [],
+   "invariants": {
+    "checked": true,
+    "violations": []
+   }
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+  "_note": "旧版线上接口的错误输出（用户 21:48 / 22:22 UTC 审计记录），只做回归样本，绝不当期望值。审计只给了合计值：liq-map 每侧 rows 折叠成一行（保留行之和与审计报告的最远档距离），档位上下界未知记为 null。 perp.basis_anchor = \"none\" 来自 22:35 UTC 审计。",
+  "contract": {
+    "spot": {
+      "last": 977.69,
+      "close": 977.69
+    },
+    "perp": {
+      "mark": 981.64,
+      "basis_pct": 0.2,
+      "oi_usd": 275599373,
+      "oi_delta_24h": 5940607,
+      "basis_anchor": "none"
+    },
+    "positioning": {
+      "density": 2.93,
+      "long_fuel_pm10_usd": 0
+    },
+    "ladder": {
+      "long": []
+    },
+    "meta": {
+      "basis_anchor": "regular",
+      "oi_venue": "binance",
+      "oi_delta_venue": "okx",
+      "oi_sum3_usd": 408513066,
+      "ladder_range_pct": 10
+    }
+  },
+  "longshort": {
+    "perp_positions": {
+      "oi_usd": 895704511
+    }
+  },
+  "liq_map": {
+    "oi_usd": 410300000,
+    "range_pct": 10,
+    "long": {
+      "total_usd": 554099222,
+      "rows": [
+        {
+          "low": null,
+          "high": null,
+          "usd": 329269936,
+          "swept_frac": 0,
+          "remaining_usd": 329269936,
+          "dist_pct": -13.1
+        }
+      ]
+    },
+    "short": {
+      "total_usd": 554099222,
+      "rows": [
+        {
+          "low": null,
+          "high": null,
+          "usd": 228000000,
+          "swept_frac": 0,
+          "remaining_usd": 228000000,
+          "dist_pct": 11.1
+        }
+      ]
+    }
+  }
+}

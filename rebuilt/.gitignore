@@ -1,0 +1,22 @@
+# dependencies (vendor/sdk is committed on purpose: npm ci needs it)
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment files hold your API key. Keep all of them out of git.
+.env
+.env.*
+
+# private tool and deploy settings
+.npmrc
+.vercel/
+*.pem
+
+# logs, caches and OS files
+npm-debug.log*
+coverage/
+.DS_Store

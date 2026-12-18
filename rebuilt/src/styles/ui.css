@@ -1,0 +1,897 @@
+/*
+ * Shared component styles (layout shell, panels, controls, tables, charts and
+ * states). Colours come from tokens.css only. Class names are prefixed with
+ * `ui-` so a template's own globals.css can add classes without clashing.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 14px/1.45 var(--font-sans, system-ui), 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ui-mono {
+  font-family: var(--font-mono, ui-monospace), ui-monospace, Menlo, monospace;
+  font-size: 12px;
+}
+
+.ui-up {
+  color: var(--up);
+}
+
+.ui-down {
+  color: var(--down);
+}
+
+.ui-label {
+  color: var(--fg-3);
+  font-size: 12px;
+}
+
+.ui-muted {
+  color: var(--fg-2);
+}
+
+.ui-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- shell ---------- */
+
+.ui-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+
+.ui-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+}
+
+.ui-mark {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.ui-app-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.ui-crumb {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fg-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-spacer {
+  flex: 1;
+}
+
+.ui-freshness {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ui-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--fg-3);
+}
+
+/* Nothing requested yet: a hollow dot, not a status colour. */
+.ui-dot[data-tone='idle'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--fg-3);
+}
+
+.ui-dot[data-tone='live'] {
+  background: var(--up);
+}
+
+.ui-dot[data-tone='warn'] {
+  background: var(--warn);
+}
+
+.ui-dot[data-tone='error'] {
+  background: var(--down);
+}
+
+.ui-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- buttons ---------- */
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+
+.ui-button:hover:not(:disabled) {
+  background: var(--raised);
+}
+
+.ui-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ui-button[data-variant='primary'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ui-button[data-variant='primary']:hover:not(:disabled) {
+  /* Lighter, so the dark --on-accent text gains contrast on hover in both themes. */
+  background: color-mix(in oklab, var(--accent) 88%, white);
+}
+
+.ui-button[data-variant='icon'] {
+  width: 30px;
+  padding: 0;
+}
+
+.ui-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ui-kbd {
+  padding: 0 4px;
+  font-family: inherit;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-tag);
+  color: var(--fg-3);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.ui-button[data-variant='primary'] .ui-kbd {
+  border-color: color-mix(in oklab, var(--on-accent) 30%, transparent);
+  color: inherit;
+}
+
+/* ---------- panel: one framed sheet, cells split by hairlines ---------- */
+
+.ui-panel {
+  /* clip, not hidden: hidden would make the panel a scroll container and break sticky table headers. */
+  overflow: clip;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-frame);
+  background: var(--panel);
+}
+
+/* An open popover may reach past the panel's bottom (e.g. above a short table). */
+.ui-panel:has(.ui-popover) {
+  overflow: visible;
+}
+
+.ui-cells {
+  display: grid;
+  grid-template-columns: var(--cols, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+}
+
+.ui-cells > * {
+  min-width: 0;
+  background: var(--panel);
+}
+
+.ui-cells + .ui-cells,
+.ui-chart-host + .ui-cells {
+  border-top: 1px solid var(--line);
+}
+
+.ui-cell {
+  padding: 16px 20px;
+}
+
+.ui-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ui-panel-head h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ui-stat-value {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ui-hero-value {
+  margin: 6px 0 0;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.ui-conclusion {
+  margin: 8px 0 0;
+  max-width: 68ch;
+  color: var(--fg-2);
+  font-size: 14px;
+}
+
+.ui-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--line);
+  color: var(--fg-3);
+  font-size: 12px;
+}
+
+/* ---------- segmented (bordered tabs) ---------- */
+
+.ui-segmented {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+}
+
+.ui-segmented button {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+
+.ui-segmented button + button {
+  border-left: 1px solid var(--line-strong);
+}
+
+.ui-segmented button:hover:not([aria-pressed='true'], [aria-selected='true']) {
+  background: var(--raised);
+}
+
+/* aria-pressed: Segmented; aria-selected: the tabs of SplitTabs, which look the same. */
+.ui-segmented button:is([aria-pressed='true'], [aria-selected='true']) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ui-segmented button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* An accent ring on an accent fill would be invisible. */
+.ui-segmented button:is([aria-pressed='true'], [aria-selected='true']):focus-visible {
+  outline-color: var(--on-accent);
+}
+
+/* ---------- form controls ---------- */
+
+.ui-input,
+.ui-select {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 13px;
+}
+
+/* Toolbars: the height of a Segmented. */
+.ui-input[data-size='sm'],
+.ui-select[data-size='sm'] {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.ui-input {
+  min-width: 0;
+}
+
+.ui-select {
+  cursor: pointer;
+}
+
+.ui-input::placeholder,
+.ui-field input::placeholder {
+  color: var(--fg-3);
+}
+
+/* A ui-field turns red with the input inside it, focused or not. */
+.ui-input[aria-invalid='true'],
+.ui-field:has(input[aria-invalid='true']) {
+  border-color: var(--down);
+}
+
+/* A labelled input in one frame: <label className="ui-field"><span className="ui-label">Wallet</span><input /></label> */
+.ui-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+}
+
+.ui-field:focus-within {
+  border-color: var(--accent);
+}
+
+.ui-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  /* The frame's accent border shows focus; a transparent outline still draws in forced-colors mode. */
+  outline: 2px solid transparent;
+  background: transparent;
+  color: var(--fg);
+  font-size: 13px;
+}
+
+/* ---------- popover (a menu under a button) ---------- */
+
+/* Put the button and the popover in a .ui-popover-anchor; open/close stays with the page. */
+.ui-popover-anchor {
+  position: relative;
+}
+
+.ui-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 190px;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  box-shadow: var(--shadow-pop);
+}
+
+.ui-popover-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: var(--radius-tag);
+  color: var(--fg);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ui-popover-item:hover {
+  background: var(--panel);
+}
+
+.ui-popover-item input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* ---------- range bar ---------- */
+
+.ui-range {
+  margin-top: 16px;
+}
+
+.ui-range-track {
+  position: relative;
+  height: 2px;
+  background: var(--line-strong);
+}
+
+.ui-range-marker {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  background: var(--fg);
+}
+
+.ui-range-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--fg-3);
+  font-size: 12px;
+}
+
+.ui-range-labels b {
+  color: var(--fg-2);
+  font-weight: 500;
+}
+
+/* A second span on the scale, e.g. the 30-day range of a 0–100 index. */
+.ui-range-band {
+  position: absolute;
+  top: -2px;
+  height: 6px;
+  background: color-mix(in oklab, var(--fg) 22%, transparent);
+}
+
+/* One line inside a table cell: the track only, no labels. */
+.ui-range[data-variant='inline'] {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.ui-range[data-variant='inline'] .ui-range-track {
+  display: inline-block;
+  width: 72px;
+}
+
+/* ---------- table ---------- */
+
+.ui-table-wrap {
+  overflow-x: auto;
+}
+
+/* Sticky header against the page: no scroll container in between. */
+.ui-table-wrap[data-sticky='page'] {
+  overflow: visible;
+}
+
+/* Sticky header inside a scrolling box (maxHeight). */
+.ui-table-wrap[data-sticky='box'] {
+  overflow: auto;
+}
+
+.ui-table-wrap[data-sticky] thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  /* With border-collapse the cell border scrolls away; keep the line under a stuck header. */
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.ui-table-wrap + .ui-cells,
+.ui-table-wrap + .ui-cell,
+.ui-table-wrap + .ui-panel-head,
+.ui-cells + .ui-panel-head,
+.ui-cell + .ui-panel-head,
+.ui-table-wrap + .ui-notice,
+.ui-table-wrap + .ui-state {
+  border-top: 1px solid var(--line);
+}
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ui-table th {
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg-3);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ui-table td {
+  height: 40px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ui-table th[data-align='left'],
+.ui-table td[data-align='left'] {
+  text-align: left;
+}
+
+.ui-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ui-table tbody tr:hover td,
+.ui-table tbody tr[aria-selected='true'] td {
+  background: var(--raised);
+}
+
+.ui-table tbody tr[data-clickable] {
+  cursor: pointer;
+}
+
+.ui-table tbody tr[aria-selected='true'] td:first-child {
+  /* A gradient, not an inset box-shadow: with collapsed borders the shadow also tints the cell's bottom border. */
+  background: linear-gradient(to right, var(--accent) 2px, var(--raised) 2px);
+}
+
+.ui-table tbody tr:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ui-table th[aria-sort='ascending'],
+.ui-table th[aria-sort='descending'] {
+  color: var(--fg);
+}
+
+.ui-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+}
+
+.ui-table-empty {
+  padding: 16px 20px;
+  color: var(--fg-2);
+}
+
+/* ---------- charts ---------- */
+
+.ui-chart-host {
+  position: relative;
+}
+
+.ui-chart {
+  display: block;
+  width: 100%;
+  /* Horizontal drags scrub the chart; vertical swipes still scroll the page. */
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.ui-chart:focus-visible {
+  outline-offset: -2px;
+}
+
+.ui-chart .grid {
+  stroke: var(--line);
+}
+
+.ui-chart .tick {
+  fill: var(--fg-3);
+  font-size: 11px;
+}
+
+.ui-chart .series-line {
+  fill: none;
+  stroke: var(--series);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ui-chart .series-area {
+  fill: var(--series);
+  opacity: 0.05;
+}
+
+.ui-chart .baseline {
+  stroke: var(--fg-3);
+  stroke-dasharray: 1 3;
+}
+
+.ui-chart .baseline-label,
+.ui-chart .annot {
+  fill: var(--fg-2);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.ui-chart .annot-dot {
+  fill: var(--panel);
+  stroke: var(--fg-2);
+  stroke-width: 1.25;
+}
+
+.ui-chart .extension {
+  stroke: var(--fg-3);
+  stroke-dasharray: 1 3;
+}
+
+.ui-chart .end-dot {
+  fill: var(--accent);
+}
+
+.ui-chart .end-halo {
+  fill: var(--accent);
+  opacity: 0.18;
+}
+
+.ui-chart .crosshair {
+  stroke: var(--fg-3);
+  stroke-dasharray: 1 2;
+}
+
+.ui-chart .focus-dot {
+  fill: var(--accent);
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+
+.ui-tooltip {
+  position: absolute;
+  z-index: 2;
+  max-width: calc(100% - 16px);
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  box-shadow: var(--shadow-pop);
+  color: var(--fg-2);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ui-tooltip[data-active='false'] {
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.ui-chart-host[data-compact='true'] .ui-tooltip {
+  white-space: normal;
+}
+
+.ui-tooltip b {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* ---------- states ---------- */
+
+.ui-skeleton {
+  border-radius: 3px;
+  background: var(--skeleton);
+  animation: ui-breathe 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes ui-breathe {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+.ui-state {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px 20px;
+}
+
+.ui-state h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ui-state p {
+  margin: 0;
+  max-width: 54ch;
+  color: var(--fg-2);
+}
+
+.ui-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ui-state-code {
+  margin-top: 12px;
+  color: var(--fg-3);
+}
+
+.ui-command {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+}
+
+.ui-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 20px;
+  color: var(--fg-2);
+  font-size: 13px;
+}
+
+.ui-notice b {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+/* ---------- split tabs: side by side, tabs on phones ---------- */
+
+.ui-split-tabs {
+  display: none;
+}
+
+.ui-split-panes {
+  display: grid;
+  grid-template-columns: var(--split-columns);
+  gap: 1px;
+  background: var(--line);
+}
+
+.ui-split-pane {
+  min-width: 0;
+  background: var(--panel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ui-page {
+    padding: 0 12px 32px;
+  }
+
+  .ui-crumb,
+  .ui-freshness .ui-long {
+    display: none;
+  }
+
+  .ui-cells {
+    grid-template-columns: var(--cols-mobile, var(--cols, minmax(0, 1fr)));
+  }
+
+  .ui-cell {
+    padding: 14px 16px;
+  }
+
+  .ui-panel-head,
+  .ui-footer,
+  .ui-notice {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .ui-hero-value {
+    font-size: 30px;
+  }
+
+  .ui-table th,
+  .ui-table td {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .ui-table td {
+    height: 52px;
+  }
+
+  .ui-table [data-mobile='hide'] {
+    display: none;
+  }
+
+  .ui-split-tabs {
+    display: block;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ui-split-panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* CSS hides the other panes before hydration too; the script adds the tab roles. */
+  .ui-split-pane[data-active='false'] {
+    display: none;
+  }
+}

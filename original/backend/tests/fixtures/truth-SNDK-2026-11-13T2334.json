@@ -1,0 +1,19 @@
+{
+ "captured_at": "2026-11-13T23:35:02.070Z",
+ "symbol": "SNDK",
+ "source": "surf CLI exchange-perp / equity-meta（交易所原始值）",
+ "spot": {
+  "price": 866.02,
+  "price_ts": 1794612898
+ },
+ "perp": {
+  "mark": 867.75
+ },
+ "oi_usd_by_venue": {
+  "binance": 225226438.905,
+  "okx": 90608294.37790005,
+  "bybit": 42574442.1274,
+  "htx": 1106281.89867
+ },
+ "oi_usd_total_one_side": 359515457.30897003
+}

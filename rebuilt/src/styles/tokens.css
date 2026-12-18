@@ -1,0 +1,63 @@
+/*
+ * Design tokens. Every colour in the UI comes from these variables; components
+ * use classes from ui.css, never raw colours.
+ *
+ * Theme: <html data-theme="dark|light">, set before first paint by ThemeScript
+ * (follows the system until the user picks one with ThemeToggle).
+ *
+ * Rebranding: change --accent, and --on-accent if text on the new colour needs
+ * a different ink (keep it at 4.5:1 or more against --accent). Nothing else.
+ * Example: --accent: oklch(0.72 0.17 145); --on-accent: oklch(0.15 0 0);
+ */
+
+:root,
+[data-theme='dark'] {
+  --bg: oklch(0.145 0.004 250);
+  --panel: oklch(0.172 0.004 250);
+  --raised: oklch(0.215 0.005 250);
+  --line: oklch(1 0 0 / 0.07);
+  --line-strong: oklch(1 0 0 / 0.12);
+  --fg: oklch(0.95 0.003 250);
+  --fg-2: oklch(0.74 0.006 250);
+  --fg-3: oklch(0.62 0.006 250);
+
+  /* Brand: selection, primary button, focus ring, the chart's current point. */
+  --accent: #ff2882;
+  /* #0b0b0d on #ff2882 is 5.5:1 (WCAG AA). White would be 3.6:1. */
+  --on-accent: #0b0b0d;
+  /* The lead chart series. Ink rather than --accent so the accent stays rare. */
+  --series: var(--fg);
+
+  --up: oklch(0.76 0.13 160);
+  --down: oklch(0.7 0.16 22);
+  --warn: oklch(0.8 0.12 80);
+  --skeleton: oklch(1 0 0 / 0.06);
+  --shadow-pop: 0 8px 24px oklch(0 0 0 / 0.4);
+
+  --radius-frame: 10px;
+  --radius-control: 6px;
+  --radius-tag: 4px;
+  --ease: 150ms ease-out;
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: oklch(0.975 0.002 250);
+  --panel: oklch(0.995 0.001 250);
+  --raised: oklch(0.955 0.003 250);
+  --line: oklch(0.25 0.01 250 / 0.08);
+  --line-strong: oklch(0.25 0.01 250 / 0.14);
+  --fg: oklch(0.21 0.006 250);
+  --fg-2: oklch(0.44 0.008 250);
+  --fg-3: oklch(0.52 0.008 250);
+
+  --up: oklch(0.51 0.13 160);
+  --down: oklch(0.55 0.19 25);
+  /* Darker than the dark theme's: 3:1 on the light panel for the status dots. */
+  --warn: oklch(0.64 0.15 70);
+  --skeleton: oklch(0.25 0.01 250 / 0.06);
+  --shadow-pop: 0 8px 24px oklch(0.2 0.01 250 / 0.12);
+
+  color-scheme: light;
+}
