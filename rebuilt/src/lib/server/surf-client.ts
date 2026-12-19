@@ -69,8 +69,8 @@ export const terminalApi = createApiRoute<TerminalParams, TerminalSnapshot>(
   },
   {
     source: 'Surf terminal aggregate (perp/equity + liquidation tiers)',
-    cacheTtlMs: 60_000,
-    minRefreshIntervalMs: 8_000,
+    cacheTtlMs: 15_000,
+    minRefreshIntervalMs: 3_000,
   },
 );
 
@@ -103,7 +103,7 @@ export const liquidationApi = createApiRoute<TerminalParams, LiqPayload>(
   },
   {
     source: 'Surf liquidation tiers + derived bands',
-    cacheTtlMs: 60_000,
-    minRefreshIntervalMs: 8_000,
+    cacheTtlMs: 15_000,
+    minRefreshIntervalMs: 3_000,
   },
 );

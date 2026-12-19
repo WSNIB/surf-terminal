@@ -8,8 +8,8 @@ import type {
 } from '../api-types.ts';
 import { busyError, inspectAuthEnv, isFatalError, mapSurfError } from './api-errors.ts';
 
-export const DEFAULT_CACHE_TTL_MS = 60_000;
-export const DEFAULT_MIN_REFRESH_INTERVAL_MS = 5_000;
+export const DEFAULT_CACHE_TTL_MS = 15_000;
+export const DEFAULT_MIN_REFRESH_INTERVAL_MS = 3_000;
 export const DEFAULT_MAX_CACHE_ENTRIES = 32;
 export const DEFAULT_MAX_IN_FLIGHT = 4;
 

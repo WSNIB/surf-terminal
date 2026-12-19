@@ -33,7 +33,7 @@ SURF_API_KEY=your_api_key
   - `SURF_AUTH_MODE=anonymous` skips reading local CLI/keychain credentials and uses anonymous access (subject to the daily free request quota; HTTP `402` with `FREE_QUOTA_EXHAUSTED` indicates the daily free quota is exhausted).
   - Do not define `SURF_API_KEY` (even as an empty string) while `SURF_AUTH_MODE=anonymous` is set; defining both raises a configuration conflict without reading the key value.
 - When neither is set, `@surf-ai/sdk` resolves credentials in order: environment -> CLI credentials -> anonymous. The terminal footer indicates whether the local server is configured for anonymous daily free quota, API key billing, or auto mode.
-- Responses are cached in memory for 60 seconds with a 5-second short-term cooldown on repeated `refresh=1` requests to protect quota.
+- Responses are cached in memory for 15 seconds with a 3-second short-term cooldown on repeated `refresh=1` requests to protect quota.
 
 ## Scripts
 

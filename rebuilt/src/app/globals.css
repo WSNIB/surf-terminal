@@ -414,3 +414,118 @@ th, td {
   margin: 1rem 0 0.4rem;
   font-size: 0.95rem;
 }
+
+/* —— Context strip, Entry Guidance & 15-tier PNG view —— */
+.context-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.8rem;
+}
+.context-meta {
+  color: var(--fg-2);
+}
+.pill.pill-ok {
+  border-color: color-mix(in oklab, #34d399 55%, transparent);
+  color: #34d399;
+}
+.pill-btn.active {
+  border-color: color-mix(in oklab, #34d399 55%, transparent);
+  color: #34d399;
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.guidance-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.guidance-layout h3 {
+  margin: 0.4rem 0 0.2rem;
+  font-size: 0.95rem;
+}
+.guidance-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
+.guidance-dir {
+  margin-bottom: 0;
+}
+.guidance-sizing .sizing-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0.5rem 0 0.8rem;
+}
+.guidance-sizing .sizing-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--fg-2);
+}
+.guidance-sizing .sizing-inputs input {
+  width: 150px;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.45rem;
+  border: 1px solid color-mix(in oklab, var(--fg) 18%, transparent);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.86rem;
+}
+.sizing-results {
+  margin-bottom: 0;
+}
+.liq-img-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.liq-img-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+.liq-img-modes,
+.liq-img-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.liq-img-frame {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem;
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
+  background: #09090b;
+  overflow-x: auto;
+}
+.liq-img-preview {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+/* Audit fix: keep estimated band rows inside narrow (mobile) viewports. */
+.band-row > span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .band-row {
+    grid-template-columns: 64px minmax(0, 1fr) 58px minmax(36px, 0.8fr) minmax(0, 64px);
+    gap: 0.3rem;
+    font-size: 0.76rem;
+  }
+}

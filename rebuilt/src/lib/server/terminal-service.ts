@@ -1,5 +1,4 @@
 import 'server-only';
-import { SurfError } from '@surf-ai/sdk';
 import {
   ASSET_KINDS,
   TERMINAL_SYMBOLS,
@@ -13,7 +12,7 @@ import {
   type TerminalSymbol,
   type TerminalTimeRange,
 } from '../terminal-types.ts';
-import { buildLayers, buildPlaybook, buildProfiles } from './analysis.ts';
+import { buildEntryGuidance, buildLayers, buildPlaybook, buildProfiles } from './analysis.ts';
 import { classifyExchange, PERP_SNAPSHOT_VENUES, tierLabel } from './exchange-tiers.ts';
 import { buildLiqBands } from './liq-model.ts';
 import { getOiSamples, pushOiSample } from './oi-ring.ts';
@@ -43,22 +42,40 @@ function one<T>(v: T | T[] | null | undefined): T | null {
   return Array.isArray(v) ? (v[0] ?? null) : v;
 }
 
+type SafeResult =
+  | { ok: true; body: unknown }
+  | { ok: false; message: string; rateLimited: boolean; error: unknown };
+
+function isRateLimitError(err: unknown, message: string): boolean {
+  const status = (err as { status?: unknown } | null)?.status;
+  return status === 429 || /rate limit/i.test(message);
+}
+
 async function safeGet(
   client: SurfDataGetter,
   path: string,
   params: Record<string, string | number | boolean>,
-): Promise<{ ok: true; body: unknown } | { ok: false; message: string }> {
+): Promise<SafeResult> {
   try {
     const body = await client.get(path, params);
     return { ok: true, body };
   } catch (err) {
-    const message =
-      err instanceof SurfError
-        ? err.message
-        : err instanceof Error
-          ? err.message
-          : 'upstream error';
-    return { ok: false, message: message.slice(0, 200) };
+    const message = err instanceof Error ? err.message : 'upstream error';
+    return { ok: false, message: message.slice(0, 200), rateLimited: isRateLimitError(err, message), error: err };
+  }
+}
+
+/**
+ * Thrown when Surf rate-limited part of the batch and the core price is missing.
+ * The route maps it to HTTP 429 (RATE_LIMITED); failures are never cached, so an
+ * empty snapshot is not served for the whole TTL.
+ */
+export class TerminalRateLimitError extends Error {
+  readonly status = 429;
+  readonly code = 'RATE_LIMITED';
+  constructor() {
+    super('rate limit exceeded while loading terminal snapshot');
+    this.name = 'TerminalRateLimitError';
   }
 }
 
@@ -70,6 +87,8 @@ function detectKind(symbol: string): AssetKind {
   }
   return 'perp';
 }
+
+const SKIPPED: SafeResult = { ok: false, message: 'skipped', rateLimited: false, error: null };
 
 function parseExchangeList(body: unknown): ExchangeLiqRow[] {
   const arr = readDataArray(body);
@@ -132,7 +151,7 @@ function parseLiqOrders(body: unknown): LiqOrderRow[] {
       tier: classifyExchange(exchange),
       symbol: textOrNull(raw.symbol) ?? '',
       side: textOrNull(raw.side),
-      amountUsd: nonNegativeOrNull(raw.amount_usd ?? raw.liquidation_usd ?? raw.usd_amount),
+      amountUsd: nonNegativeOrNull(raw.usd_value ?? raw.amount_usd ?? raw.liquidation_usd ?? raw.usd_amount),
       price: positiveOrNull(raw.price),
       timestamp: finiteOrNull(raw.timestamp),
     });
@@ -213,7 +232,9 @@ function parseEquityMeta(body: unknown, symbol: string) {
     symbol,
     name: textOrNull(item.name ?? item.company_name),
     last: positiveOrNull(item.price ?? item.last ?? item.close),
-    changePct: finiteOrNull(item.change_percent ?? item.change_pct ?? item.day_change_pct),
+    changePct: finiteOrNull(
+      item.day_change_percent ?? item.change_percent ?? item.change_pct ?? item.day_change_pct,
+    ),
     marketCap: nonNegativeOrNull(item.market_cap),
     note: 'Surf equity-meta',
   };
@@ -257,7 +278,7 @@ export async function loadTerminalSnapshot(
   ] = await Promise.all([
     kind === 'perp'
       ? safeGet(client, '/v1/market/price', { symbol, time_range: '1d' })
-      : Promise.resolve({ ok: false as const, message: 'skipped' }),
+      : Promise.resolve(SKIPPED),
     safeGet(client, '/v1/market/liquidation/exchange-list', {
       symbol,
       time_range: range,
@@ -271,14 +292,14 @@ export async function loadTerminalSnapshot(
           interval: '1h',
           limit: 48,
         })
-      : Promise.resolve({ ok: false as const, message: 'skipped' }),
+      : Promise.resolve(SKIPPED),
     kind === 'perp'
       ? safeGet(client, '/v1/market/open-interest-history', {
           symbol,
           interval: '1h',
           limit: 48,
         })
-      : Promise.resolve({ ok: false as const, message: 'skipped' }),
+      : Promise.resolve(SKIPPED),
     safeGet(client, '/v1/market/fear-greed', {}),
     safeGet(client, '/v1/market/liquidation/order', {
       symbol,
@@ -302,9 +323,9 @@ export async function loadTerminalSnapshot(
           symbol: kind === 'xstock' ? symbol.replace(/X$/i, '') : symbol,
           include_tokenized: true,
         })
-      : Promise.resolve({ ok: false as const, message: 'skipped' }),
+      : Promise.resolve(SKIPPED),
     ...PERP_SNAPSHOT_VENUES.map((v) => {
-      if (kind !== 'perp') return Promise.resolve({ ok: false as const, message: 'skipped', venue: v });
+      if (kind !== 'perp') return Promise.resolve({ ...SKIPPED, venue: v });
       const pair = v.pairQuote === 'USDC' ? pairUsdc : pairUsdt;
       return safeGet(client, '/v1/exchange/perp', { pair, exchange: v.id, fields: 'funding,oi' }).then(
         (r) => ({ ...r, venue: v }),
@@ -446,13 +467,28 @@ export async function loadTerminalSnapshot(
 
   // Equity
   let equity: TerminalSnapshot['equity'] = null;
-  if ((kind === 'stock' || kind === 'xstock') && equityRes.ok) {
+  const equityKindMismatch =
+    (kind === 'stock' || kind === 'xstock') &&
+    (TERMINAL_SYMBOLS as readonly string[]).includes(symbol);
+  if (equityKindMismatch) {
+    gaps.push(
+      symbol + ' 是加密货币标的，不适用「' + (kind === 'stock' ? '美股' : 'xStock') + '」类型；请把类型切回「加密永续」。',
+    );
+  } else if ((kind === 'stock' || kind === 'xstock') && equityRes.ok) {
     sources.push({ label: 'equity/meta', detail: '美股/代币化股票元数据' });
     equity = parseEquityMeta(equityRes.body, symbol);
     if (equity?.last && price == null) price = equity.last;
     if (equity?.changePct != null && change24hPct == null) change24hPct = equity.changePct;
-  } else if (kind === 'stock' || kind === 'xstock') {
+  } else if ((kind === 'stock' || kind === 'xstock') && !equityKindMismatch) {
     gaps.push('equity/meta: ' + ('message' in equityRes ? equityRes.message : 'fail'));
+  }
+
+  const batch: SafeResult[] = [
+    priceRes, liqExRes, lsrRes, oiHistRes, fgRes, ordersRes, chartHlRes, chartBnRes, equityRes,
+    ...perpResults,
+  ];
+  if (price == null && batch.some((r) => !r.ok && r.rateLimited)) {
+    throw new TerminalRateLimitError();
   }
 
   const bands = buildLiqBands({ markPrice: price, oiUsd: oiResolved, lsr });
@@ -488,7 +524,19 @@ export async function loadTerminalSnapshot(
     nearestLongDistPct: bands.nearestLong?.distancePct ?? null,
     nearestShortDistPct: bands.nearestShort?.distancePct ?? null,
   });
-  const profiles = buildProfiles({ price, layers });
+  const guidance = buildEntryGuidance({
+    symbol,
+    kind,
+    price,
+    change24hPct,
+    fundingRate,
+    lsr,
+    oiUsd: oiResolved,
+    fearGreed,
+    layers,
+    bands,
+  });
+  const profiles = buildProfiles({ price, layers, kind });
   const playbook = buildPlaybook(layers);
 
   gaps.push(
@@ -506,6 +554,7 @@ export async function loadTerminalSnapshot(
     oiUsd: oiResolved,
     fearGreed,
     layers,
+    guidance,
     profiles,
     playbook,
     venues,
@@ -527,7 +576,7 @@ export async function loadTerminalSnapshot(
       symbol,
       kind,
       mark: price,
-      direction: playbook.side,
+      direction: guidance.direction,
       nearestLiqLong: bands.nearestLong?.price ?? null,
       nearestLiqShort: bands.nearestShort?.price ?? null,
       disclaimer: bands.disclaimer,

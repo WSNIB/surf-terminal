@@ -178,8 +178,8 @@ export function mapUpstreamError(error: unknown): SafeMarketError {
       title: 'Rate limit reached (HTTP 429)',
       message: 'Too many requests were sent to the Surf public data API.',
       hint: retryAfter
-        ? `Wait about ${retryAfter} seconds before clicking Refresh. Responses are cached locally for 60 seconds to conserve quota.`
-        : 'Wait briefly before clicking Refresh. Responses are cached locally for 60 seconds to conserve quota.',
+        ? `Wait about ${retryAfter} seconds before clicking Refresh. Responses are cached locally for 15 seconds to conserve quota.`
+        : 'Wait briefly before clicking Refresh. Responses are cached locally for 15 seconds to conserve quota.',
       retryable: true,
       autoRetry: false,
     };

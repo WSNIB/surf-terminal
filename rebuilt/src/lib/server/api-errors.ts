@@ -172,8 +172,8 @@ export function mapSurfError(error: unknown, subject: string): SafeApiError {
       'Rate limit reached (HTTP 429)',
       'Too many requests were sent to the Surf data API.',
       retryAfter
-        ? `Wait about ${retryAfter} seconds, then retry. Responses are cached locally for 60 seconds.`
-        : 'Wait briefly, then retry. Responses are cached locally for 60 seconds.',
+        ? `Wait about ${retryAfter} seconds, then retry. Responses are cached locally for 15 seconds.`
+        : 'Wait briefly, then retry. Responses are cached locally for 15 seconds.',
       true,
     );
   }

@@ -84,7 +84,7 @@ Useful classes: `ui-up`, `ui-down`, `ui-label` (12 px, `--fg-3`), `ui-muted`,
 | --- | --- |
 | `{ status: 'idle', label? }` | hollow dot · `Waiting for input` (or `label`, e.g. "Enter a wallet"): nothing requested yet |
 | `{ status: 'loading' }` | Loading… |
-| `{ status: 'live', fetchedAt, cacheTtlMs? }` | green dot · `10:36 UTC · 60 s cache` |
+| `{ status: 'live', fetchedAt, cacheTtlMs? }` | green dot · `10:36 UTC · 15 s cache` |
 | `{ status: 'stale', fetchedAt }` | amber dot · `Stale · 10:36 UTC` (pair it with `StaleBanner`) |
 | `{ status: 'unavailable' }` | red dot · No data |
 

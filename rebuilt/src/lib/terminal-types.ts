@@ -66,6 +66,16 @@ export interface LiqBand {
   label: string;
 }
 
+export interface LiqTierRow {
+  rank: number;
+  tag: string;
+  side: 'long' | 'short';
+  price: number;
+  distancePct: number;
+  amountUsd: number;
+  isWall: boolean;
+}
+
 export interface LiqBandsModel {
   kind: 'derived';
   disclaimer: string;
@@ -74,9 +84,47 @@ export interface LiqBandsModel {
   longOiUsd: number | null;
   shortOiUsd: number | null;
   lsr: number | null;
+  step: number | null;
   bands: LiqBand[];
+  upper15: LiqTierRow[];
+  lower15: LiqTierRow[];
   nearestLong: LiqBand | null;
   nearestShort: LiqBand | null;
+}
+
+export interface EntryGuidanceFactor {
+  label: string;
+  value: string;
+  bias: 'long' | 'short' | 'neutral';
+  detail: string;
+}
+
+export interface EntryGuidance {
+  symbol: string;
+  kind: AssetKind;
+  direction: 'long' | 'short' | 'wait';
+  directionLabel: string;
+  signalStrength: 'strong' | 'moderate' | 'weak';
+  signalLabel: string;
+  score: number;
+  confidence: number;
+  markPrice: number | null;
+  entryLow: number | null;
+  entryHigh: number | null;
+  entryIdeal: number | null;
+  stopLoss: number | null;
+  stopLossPct: number | null;
+  takeProfit1: number | null;
+  takeProfit2: number | null;
+  riskReward1: number | null;
+  riskReward2: number | null;
+  suggestedLeverage: number;
+  suggestedMarginPct: number;
+  maxRiskPct: number;
+  summary: string;
+  factors: EntryGuidanceFactor[];
+  disclaimer: string;
+  isEquityMode: boolean;
 }
 
 export interface ProfilePlan {
@@ -119,6 +167,7 @@ export interface TerminalSnapshot {
   oiUsd: number | null;
   fearGreed: number | null;
   layers: LayerRow[];
+  guidance: EntryGuidance;
   profiles: ProfilePlan[];
   playbook: {
     side: 'long' | 'short' | 'neutral';

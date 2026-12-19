@@ -24,8 +24,8 @@ import {
 
 export const MARKET_SOURCE_LABEL = 'Surf Public Market API';
 export const MARKET_HISTORY_DAYS = 30 as const;
-export const DEFAULT_CACHE_TTL_MS = 60_000;
-export const DEFAULT_MIN_REFRESH_INTERVAL_MS = 5_000;
+export const DEFAULT_CACHE_TTL_MS = 15_000;
+export const DEFAULT_MIN_REFRESH_INTERVAL_MS = 3_000;
 
 const VALID_AUTH_MODES = new Set(['auto', 'anonymous']);
 
