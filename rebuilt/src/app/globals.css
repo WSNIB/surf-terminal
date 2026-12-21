@@ -529,3 +529,127 @@ th, td {
     font-size: 0.76rem;
   }
 }
+
+
+/* Surf AI judgment (manual) inside 开仓指导 */
+.surf-ai-panel {
+  border: 1px solid color-mix(in srgb, var(--accent, #6ea8fe) 45%, var(--line-strong));
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent, #6ea8fe) 10%, transparent), transparent 48%),
+    var(--panel);
+}
+.surf-ai-panel > header em {
+  color: color-mix(in srgb, var(--accent, #6ea8fe) 80%, var(--fg-2));
+}
+.surf-ai-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-start;
+  margin: 0.75rem 0 0.5rem;
+}
+.surf-ai-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.surf-ai-mode {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+.surf-ai-mode.active {
+  border-color: color-mix(in srgb, var(--accent, #6ea8fe) 70%, var(--line-strong));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #6ea8fe) 35%, transparent);
+}
+.surf-ai-mode input {
+  margin-top: 0.15rem;
+  flex: 0 0 auto;
+}
+.surf-ai-btn {
+  flex: 0 0 auto;
+  min-height: 2.6rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--accent, #6ea8fe) 65%, #fff 10%);
+  background: color-mix(in srgb, var(--accent, #6ea8fe) 22%, var(--panel));
+  color: var(--fg);
+  font-weight: 650;
+  cursor: pointer;
+}
+.surf-ai-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent, #6ea8fe) 34%, var(--panel));
+}
+.surf-ai-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+.surf-ai-status,
+.surf-ai-error {
+  margin-top: 0.55rem;
+}
+.surf-ai-result {
+  margin-top: 0.85rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line-strong);
+  background: var(--raised);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.surf-ai-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+  margin-bottom: 0.75rem;
+}
+.surf-ai-meta > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  font-size: 0.75rem;
+  color: var(--fg-2);
+}
+.surf-ai-sections {
+  display: grid;
+  gap: 0.85rem;
+}
+.surf-ai-section h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+.surf-ai-section p {
+  margin: 0.25rem 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.surf-ai-section ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+}
+.surf-ai-section li {
+  margin: 0.2rem 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .surf-ai-controls {
+    flex-direction: column;
+  }
+  .surf-ai-btn {
+    width: 100%;
+  }
+}

@@ -416,6 +416,16 @@ export function TerminalDashboard() {
                 riskPct={riskPct}
                 onAccountEquityChange={setAccountEquity}
                 onRiskPctChange={setRiskPct}
+                marketContext={{
+                  markPrice: data.price,
+                  change24hPct: data.change24hPct,
+                  fundingRate: data.fundingRate,
+                  lsr: data.lsr,
+                  oiUsd: data.oiUsd,
+                  fearGreed: data.fearGreed,
+                  localDirection: data.guidance.directionLabel,
+                  localSummary: data.guidance.summary,
+                }}
               />
             ) : null}
 
